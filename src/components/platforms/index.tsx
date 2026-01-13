@@ -870,3 +870,5 @@ export function XChat({ messages, people, activePerson, chatType, appearance }: 
 
 export { ChatGPTChat } from './ChatGPTChat';
 export { ClaudeChat } from './ClaudeChat';
+export { GeminiChat } from './GeminiChat';
+export { GrokChat } from './GrokChat';

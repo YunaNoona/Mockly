@@ -7,10 +7,22 @@ interface ChatProps {
     people: Person[];
     activePerson: Person | null;
     appearance: AppearanceSettings;
+    aiModel?: string;
 }
 
-export function ClaudeChat({ messages, people, appearance }: ChatProps) {
+export function ClaudeChat({ messages, people, appearance, aiModel }: ChatProps) {
     const getPerson = (id: string) => people.find(p => p.id === id);
+
+    // Format model name for display
+    const getModelDisplayName = () => {
+        if (!aiModel) return 'Sonnet 3.5';
+        const modelMap: Record<string, string> = {
+            'claude-3-5-sonnet': 'Sonnet 3.5',
+            'claude-3-opus': 'Opus 3',
+            'claude-3-haiku': 'Haiku 3',
+        };
+        return modelMap[aiModel] || 'Claude';
+    };
 
     return (
         <div className="flex flex-col h-full bg-[#fbfbfa] text-stone-900 font-[Inter,sans-serif]">
@@ -23,9 +35,9 @@ export function ClaudeChat({ messages, people, appearance }: ChatProps) {
                         <div className="w-4 h-0.5 bg-stone-900"></div>
                     </div>
                 </button>
-                <div className="flex items-center gap-2 cursor-pointer hover:bg-stone-100 px-2 py-1 rounded-lg transition-colors">
-                    <span className="font-semibold text-[15px] tracking-tight text-stone-900">Sonnet 3.5</span>
-                    <span className="text-stone-400 text-[10px] transform translate-y-[1px]">▼</span>
+                <div className="flex items-center gap-1 cursor-pointer hover:bg-[#f5f5f0] px-2 py-1 rounded-lg transition-colors">
+                    <span className="font-semibold text-[15px] text-[#2D2D2D]">{getModelDisplayName()}</span>
+                    <span className="text-gray-400 text-[10px] transform translate-y-[1px]">▼</span>
                 </div>
                 <div className="w-9 h-9 rounded-full bg-[#D97757]/10 flex items-center justify-center text-[#D97757] hover:bg-[#D97757]/20 transition-colors cursor-pointer">
                     <Pencil className="w-[18px] h-[18px]" />

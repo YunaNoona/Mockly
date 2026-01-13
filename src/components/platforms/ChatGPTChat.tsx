@@ -7,10 +7,22 @@ interface ChatProps {
     people: Person[];
     activePerson: Person | null;
     appearance: AppearanceSettings;
+    aiModel?: string;
 }
 
-export function ChatGPTChat({ messages, people, appearance }: ChatProps) {
+export function ChatGPTChat({ messages, people, appearance, aiModel }: ChatProps) {
     const getPerson = (id: string) => people.find(p => p.id === id);
+
+    // Format model name for display
+    const getModelDisplayName = () => {
+        if (!aiModel) return 'ChatGPT';
+        const modelMap: Record<string, string> = {
+            'gpt-4o': 'GPT-4o',
+            'gpt-4-turbo': 'GPT-4 Turbo',
+            'gpt-3.5': 'GPT-3.5',
+        };
+        return modelMap[aiModel] || 'ChatGPT';
+    };
 
     // Helper to format text with bold, bullets, and code blocks
     const formatMessageText = (text: string) => {
@@ -83,7 +95,7 @@ export function ChatGPTChat({ messages, people, appearance }: ChatProps) {
                     <AlignJustify className="w-6 h-6 text-[#0D0D0D] stroke-[1.5]" />
                 </div>
                 <div className="flex items-center gap-1 cursor-pointer hover:bg-gray-50 px-2 py-1 rounded-lg transition-colors">
-                    <span className="font-semibold text-[16px] text-[#0D0D0D]">ChatGPT</span>
+                    <span className="font-semibold text-[16px] text-[#0D0D0D]">{getModelDisplayName()}</span>
                     <span className="text-gray-400 text-[10px] transform translate-y-[1px]">▼</span>
                 </div>
                 <button className="w-8 h-8 flex items-center justify-center text-[#0D0D0D] hover:bg-gray-50 rounded-full transition-colors">

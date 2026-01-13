@@ -18,11 +18,13 @@ const AIChat = () => {
     handleRemovePerson,
     handleUpdateMessage,
     handleAppearanceChange,
+    handleAiModelChange,
   } = useChatState();
 
   // Set default to ChatGPT when entering AI Chat if not set
   useEffect(() => {
-    if (chatState.platform !== 'chatgpt' && chatState.platform !== 'claude') {
+    const aiPlatforms = ['chatgpt', 'claude', 'gemini', 'grok'];
+    if (!aiPlatforms.includes(chatState.platform)) {
       handlePlatformChange('chatgpt');
     }
   }, []);
@@ -47,6 +49,7 @@ const AIChat = () => {
         onAddPerson={handleAddPerson}
         onRemovePerson={handleRemovePerson}
         onAppearanceChange={handleAppearanceChange}
+        onAiModelChange={handleAiModelChange}
       />
 
       <main className="flex-1 flex justify-center p-4 lg:p-8 pt-4 relative overflow-hidden">
@@ -59,6 +62,7 @@ const AIChat = () => {
           chatType={chatState.chatType}
           deviceView={deviceView}
           appearance={chatState.appearance}
+          aiModel={chatState.aiModel}
         />
 
         <PreviewControls

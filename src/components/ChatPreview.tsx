@@ -18,7 +18,9 @@ import {
   WeChatChat,
   XChat,
   ChatGPTChat,
-  ClaudeChat
+  ClaudeChat,
+  GeminiChat,
+  GrokChat
 } from "./platforms/index";
 import { forwardRef } from "react";
 import { AppearanceSettings } from "@/types/chat";
@@ -32,6 +34,7 @@ interface ChatPreviewProps {
   chatType: ChatType;
   deviceView: 'desktop' | 'mobile';
   appearance: AppearanceSettings;
+  aiModel?: string;
 }
 
 const DeviceStatusBar = ({ appearance }: { appearance: AppearanceSettings }) => {
@@ -59,7 +62,7 @@ const DeviceStatusBar = ({ appearance }: { appearance: AppearanceSettings }) => 
 };
 
 export const ChatPreview = forwardRef<HTMLDivElement, ChatPreviewProps>(
-  ({ platform, messages, people, activePerson, chatType, deviceView, appearance }, ref) => {
+  ({ platform, messages, people, activePerson, chatType, deviceView, appearance, aiModel }, ref) => {
     const showFrame = appearance.showDeviceFrame ?? true;
     const showStatusBar = appearance.showDeviceStatusBar ?? true;
 
@@ -69,12 +72,12 @@ export const ChatPreview = forwardRef<HTMLDivElement, ChatPreviewProps>(
           return 'w-[667px] h-[375px]';
         case 'mobile':
         default:
-          return 'w-[320px] h-[568px]';
+          return 'w-[375px] h-[812px]';
       }
     };
 
     const renderPlatformChat = () => {
-      const props = { messages, people, activePerson, chatType, appearance };
+      const props = { messages, people, activePerson, chatType, appearance, aiModel };
 
       switch (platform) {
         case 'whatsapp': return <WhatsAppChat {...props} />;
@@ -95,6 +98,8 @@ export const ChatPreview = forwardRef<HTMLDivElement, ChatPreviewProps>(
         case 'x': return <XChat {...props} />;
         case 'chatgpt': return <ChatGPTChat {...props} />;
         case 'claude': return <ClaudeChat {...props} />;
+        case 'gemini': return <GeminiChat {...props} />;
+        case 'grok': return <GrokChat {...props} />;
         default: return <WhatsAppChat {...props} />;
       }
     };

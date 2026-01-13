@@ -23,6 +23,7 @@ interface SidebarProps {
   onAddPerson: () => void;
   onRemovePerson: (id: string) => void;
   onAppearanceChange: (appearance: AppearanceSettings) => void;
+  onAiModelChange?: (model: string) => void;
 }
 
 export function Sidebar({
@@ -37,10 +38,8 @@ export function Sidebar({
   onAddPerson,
   onRemovePerson,
   onAppearanceChange,
+  onAiModelChange,
 }: SidebarProps) {
-
-  // Logic to handle AI model changes (simple local state or prop bubbling if needed)
-  const [aiModel, setAiModel] = React.useState("gpt-4o");
 
   return (
     <TooltipProvider>
@@ -85,8 +84,8 @@ export function Sidebar({
               <AIModelSection
                 platform={chatState.platform}
                 onPlatformChange={onPlatformChange}
-                model={aiModel}
-                onModelChange={setAiModel}
+                model={chatState.aiModel || 'gpt-4o'}
+                onModelChange={onAiModelChange || (() => { })}
               />
             )}
 

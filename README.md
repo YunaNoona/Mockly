@@ -1,73 +1,79 @@
-# Welcome to your Lovable project
+# Veily - Professional Message Conversation Mockup Tool
 
-## Project info
+Veily is a high-fidelity mockup generator for social media and AI chat conversations. Create pixel-perfect screenshots for marketing, presentations, or UI design inspiration.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+![Veily Logo](/favicon.svg)
 
-## How can I edit this code?
+## ✨ Features
 
-There are several ways of editing your application.
+- **Standard Chat Platforms**:
+  - WhatsApp (Direct & Group)
+  - iMessage
+  - Instagram
+  - Telegram
+  - Messenger (Meta)
+  - Discord
+  - Slack
+  - TikTok
+  - Snapchat
+  - Reddit
+  - X (Twitter)
+  - And more (Tinder, Signal, WeChat, Line, Teams)
 
-**Use Lovable**
+- **AI Chat Previews**:
+  - **ChatGPT**: Realistic GPT-4o style interface with markdown and code block support.
+  - **Claude**: Clean, modern Claude 3.5 Sonnet / Opus / Haiku styling.
+  - **Gemini**: Authentic Google Gemini UI with purple branding and star icons.
+  - **Grok**: Dark-themed Grok 4 / 3 / 2 style with DeepSearch and Think features.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+- **Powerful Styling Options**:
+  - Dark/Light mode support.
+  - Dynamic model selection (GPT-4o, Claude Sonnet, Gemini Pro, etc.).
+  - Real-time preview updates.
+  - Role management (Assistant vs. User).
+  - Customizable profile pictures and timestamps.
 
-Changes made via Lovable will be committed automatically to this repo.
+- **Export & Download**:
+  - Higher-resolution viewport screenshots.
+  - Transparent background support for easy design integration.
 
-**Use your preferred IDE**
+## 🚀 Getting Started
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### Prerequisites
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+- Node.js (v18 or higher)
+- npm or bun
 
-Follow these steps:
+### Installation
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+1. Clone the repository:
+   ```sh
+   git clone https://github.com/YunaNoona/Mockly
+   cd veily
+   ```
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+2. Install dependencies:
+   ```sh
+   npm install
+   ```
 
-# Step 3: Install the necessary dependencies.
-npm i
+3. Start the development server:
+   ```sh
+   npm run dev
+   ```
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
+## 🛠️ Tech Stack
 
-**Edit a file directly in GitHub**
+- **Framework**: React 18 with Vite
+- **Styling**: Tailwind CSS & Lucide Icons
+- **Components**: shadcn/ui & Radix UI
+- **State Management**: Custom hooks (`useChatState`)
+- **Animations**: Framer Motion (where applicable)
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## 📄 License
 
-**Use GitHub Codespaces**
+This project is licensed under the MIT License - see the LICENSE file for details.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+---
 
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+Built with ❤️ for designers and creators.

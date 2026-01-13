@@ -16,7 +16,9 @@ export type Platform =
   | 'wechat'
   | 'x'
   | 'chatgpt'
-  | 'claude';
+  | 'claude'
+  | 'gemini'
+  | 'grok';
 
 export type ChatType = 'direct' | 'group';
 
@@ -57,6 +59,7 @@ export interface ChatState {
   people: Person[];
   messages: Message[];
   appearance: AppearanceSettings;
+  aiModel?: string;
 }
 
 export type DeviceView = 'desktop' | 'mobile';

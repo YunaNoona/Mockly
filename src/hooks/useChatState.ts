@@ -34,6 +34,7 @@ export const useChatState = () => {
         people: initialPeople,
         messages: initialMessages,
         appearance: initialAppearance,
+        aiModel: 'gpt-4o',
     });
 
     const handlePlatformChange = useCallback((platform: Platform) => {
@@ -101,6 +102,10 @@ export const useChatState = () => {
         setChatState(prev => ({ ...prev, appearance }));
     }, []);
 
+    const handleAiModelChange = useCallback((aiModel: string) => {
+        setChatState(prev => ({ ...prev, aiModel }));
+    }, []);
+
     return {
         chatState,
         handlePlatformChange,
@@ -112,5 +117,6 @@ export const useChatState = () => {
         handleRemovePerson,
         handleUpdateMessage,
         handleAppearanceChange,
+        handleAiModelChange,
     };
 };
